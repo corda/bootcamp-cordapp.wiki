@@ -6,29 +6,17 @@ Here is a list of common issues encountered during the bootcamp, and how to fix 
 
 * Fix: Delete the `_ContractTests.java` file in the test folder
 
-#### `Empty test suite` when running tests
-
-* Cause: This is caused by the fact that the tests are all initially commented out. IntelliJ does not update its cache when you uncomment them
-
-* Fix: Delete the caches by clicking `File > Invalidate Caches / Restart > `Invalidate and Restart`
-
 #### `java.io.NotSerializableException: net.corda.core.contracts.TransactionState -> data(net.corda.core.contracts.ContractState) -> Constructor parameter - "arg0" -  doesn't refer to a property of "class java_bootcamp.TokenState" -> class java_bootcamp.TokenState`
 
 * Cause: The Corda serialisation framework requires the Java compiler to preserve the argument names when generating bytecode, so that objects can be correctly recreated later
 
-* Fix: Copy the `compiler.xml` file in the `bootcamp_cordapp/lib` folder to the `bootcamp_cordapp/.idea` folder (replacing the existing `compiler.xml` file if it exists)
+* Fix: Copy the `compiler.xml` file in the `bootcamp_cordapp/lib` folder to the `bootcamp_cordapp/.idea` folder (replacing the existing `compiler.xml` file if it exists). Then completely rebuild the project (`Build` -> `Rebuild Project`)
 
 #### `java.lang.IllegalStateException: Missing the '-javaagent' JVM argument.` when running flow tests
 
 * Cause: The Quasar library must be used to instrument the flows so that the flows can be checkpointed correctly
 
-* Fix: Open the run configuration used to run the test and add the `"-javaagent:lib/quasar.jar` flag to `VM options:`
-
-#### `Error: Module not specified` when running tests
-
-* Cause: The run configuration doesn't know where to find your test class
-
-* Fix: Set `Use classpath of module:` to `bootcamp_cordapp_test` using the dropdown in the run configuration
+* Fix: Open the run configuration used to run the test and add the `"-javaagent:lib/quasar.jar` flag to `VM options:` (see https://www.jetbrains.com/help/idea/creating-and-editing-run-debug-configurations.html)
 
 #### `Invalid Gradle JDK configuration found... Project JDK is not specified.` when importing the project using Gradle
 
