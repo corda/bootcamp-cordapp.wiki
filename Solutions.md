@@ -1,4 +1,4 @@
-# TokenState solutions
+# TokenState
 
     package java_bootcamp;
 
@@ -41,7 +41,7 @@
         }
     }
 
-# TokenContract solutions
+# TokenContract
 
     package java_bootcamp;
 
@@ -82,7 +82,7 @@
         }
     }
 
-# TokenIssueFlow solutions
+# TokenIssueFlow
 
     package java_bootcamp;
 
