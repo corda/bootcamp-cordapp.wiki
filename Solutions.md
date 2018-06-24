@@ -14,30 +14,30 @@
     * src/main/kotlin/examples/IAmAlsoAState.java for examples. */
     public class TokenState implements ContractState {
         private final Party issuer;
-        private final Party recipient;
+        private final Party owner;
         private final int amount;
 
         public Party getIssuer() {
             return issuer;
         }
 
-        public Party getRecipient() {
-            return recipient;
+        public Party getOwner() {
+            return owner;
         }
 
         public int getAmount() {
             return amount;
         }
 
-        public TokenState(Party issuer, Party recipient, int amount) {
+        public TokenState(Party issuer, Party owner, int amount) {
             this.issuer = issuer;
-            this.recipient = recipient;
+            this.owner = owner;
             this.amount = amount;
         }
 
         @Override
         public List<AbstractParty> getParticipants() {
-            return ImmutableList.of(issuer, recipient);
+            return ImmutableList.of(issuer, owner);
         }
     }
 
@@ -99,11 +99,11 @@
     @StartableByRPC
     public class TokenIssueFlow extends FlowLogic<SignedTransaction> {
         private final ProgressTracker progressTracker = new ProgressTracker();
-        private final Party recipient;
+        private final Party owner;
         private final int amount;
 
-        public TokenIssueFlow(Party recipient, int amount) {
-            this.recipient = recipient;
+        public TokenIssueFlow(Party owner, int amount) {
+            this.owner = owner;
             this.amount = amount;
         }
 
@@ -120,7 +120,7 @@
 
             // We build our transaction.
             TransactionBuilder transactionBuilder = new TransactionBuilder(notary);
-            transactionBuilder.addOutputState(new TokenState(getOurIdentity(), recipient, amount), TokenContract.ID);
+            transactionBuilder.addOutputState(new TokenState(getOurIdentity(), owner, amount), TokenContract.ID);
             transactionBuilder.addCommand(new TokenContract.Issue(), getOurIdentity().getOwningKey());
 
             // We check our transaction is valid based on its contracts.
