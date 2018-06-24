@@ -51,10 +51,10 @@
     import net.corda.core.contracts.ContractState;
     import net.corda.core.transactions.LedgerTransaction;
 
-    import static net.corda.core.contracts.ContractsDSL.requireThat;
+    import java.security.PublicKey;
 
     /* Our contract, governing how our state will evolve over time.
-    * See src/main/kotlin/examples/ExampleContract.java for an example. */
+     * See src/main/kotlin/examples/ExampleContract.java for an example. */
     public class TokenContract implements Contract {
         public static final String ID = "java_bootcamp.TokenContract";
 
@@ -62,23 +62,19 @@
 
         @Override
         public void verify(LedgerTransaction tx) throws IllegalArgumentException {
-            requireThat(require -> {
-                require.using("Transaction should have no inputs", tx.getInputStates().size() == 0);
-                require.using("Transaction should have one output", tx.getOutputStates().size() == 1);
-                require.using("Transaction should have one command", tx.getCommands().size() == 1);
+            if (tx.getInputStates().size() != 0) throw new IllegalArgumentException("Transaction should have no inputs");
+            if (tx.getOutputStates().size() != 1) throw new IllegalArgumentException("Transaction should have one output");
+            if (tx.getCommands().size() == 1) throw new IllegalArgumentException("Transaction should have one command");
 
-                ContractState outputState = tx.getOutput(0);
-                require.using("Output should be a TokenState", outputState instanceof TokenState);
-                TokenState outputTokenState = (TokenState) outputState;
-                require.using("Token amount should be positive", outputTokenState.getAmount() > 0);
+            ContractState outputState = tx.getOutput(0);
+            if (!(outputState instanceof TokenState)) throw new IllegalArgumentException("Output should be a TokenState");
+            TokenState outputTokenState = (TokenState) outputState;
+            if (outputTokenState.getAmount() <= 0) throw new IllegalArgumentException("Token amount should be positive");
 
-                Command<CommandData> command = tx.getCommand(0);
-                require.using("Command should be Issue", command.getValue() instanceof TokenContract.Issue);
-                require.using("Issuer must sign the issuance",
-                        command.getSigners().contains(outputTokenState.getIssuer().getOwningKey()));
-
-                return null;
-            });
+            Command<CommandData> command = tx.getCommand(0);
+            if (!(command.getValue() instanceof TokenContract.Issue)) throw new IllegalArgumentException("Command should be Issue");
+            PublicKey issuerPublicKey = outputTokenState.getIssuer().getOwningKey();
+            if (!(command.getSigners().contains(issuerPublicKey))) throw new IllegalArgumentException("Issuer must sign the issuance");
         }
     }
 
