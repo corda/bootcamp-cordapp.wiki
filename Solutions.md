@@ -113,10 +113,15 @@
         public SignedTransaction call() throws FlowException {
             // We choose our transaction's notary (the notary prevents double-spends).
             Party notary = getServiceHub().getNetworkMapCache().getNotaryIdentities().get(0);
+            // We get a reference to our own identity.
+            Party issuer = getOurIdentity();
+
+            // We create our new TokenState.
+            TokenState tokenState = new TokenState(issuer, owner, amount);
 
             // We build our transaction.
             TransactionBuilder transactionBuilder = new TransactionBuilder(notary);
-            transactionBuilder.addOutputState(new TokenState(getOurIdentity(), owner, amount), TokenContract.ID);
+            transactionBuilder.addOutputState(tokenState, TokenContract.ID);
             transactionBuilder.addCommand(new TokenContract.Issue(), getOurIdentity().getOwningKey());
 
             // We check our transaction is valid based on its contracts.
