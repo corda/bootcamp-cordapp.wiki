@@ -64,7 +64,7 @@
         public void verify(LedgerTransaction tx) throws IllegalArgumentException {
             if (tx.getInputStates().size() != 0) throw new IllegalArgumentException("Transaction should have no inputs");
             if (tx.getOutputStates().size() != 1) throw new IllegalArgumentException("Transaction should have one output");
-            if (tx.getCommands().size() == 1) throw new IllegalArgumentException("Transaction should have one command");
+            if (tx.getCommands().size() != 1) throw new IllegalArgumentException("Transaction should have one command");
 
             ContractState outputState = tx.getOutput(0);
             if (!(outputState instanceof TokenState)) throw new IllegalArgumentException("Output should be a TokenState");
