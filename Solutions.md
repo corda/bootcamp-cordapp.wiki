@@ -10,8 +10,8 @@
     import java.util.List;
 
     /* Our state, defining a shared fact on the ledger.
-    * See src/main/kotlin/examples/IAmAState.java and
-    * src/main/kotlin/examples/IAmAlsoAState.java for examples. */
+    * See src/main/java/examples/IAmAState.java and
+    * src/main/java/examples/IAmAlsoAState.java for examples. */
     public class TokenState implements ContractState {
         private final Party issuer;
         private final Party owner;
@@ -54,7 +54,7 @@
     import java.security.PublicKey;
 
     /* Our contract, governing how our state will evolve over time.
-     * See src/main/kotlin/examples/ExampleContract.java for an example. */
+     * See src/main/java/examples/ExampleContract.java for an example. */
     public class TokenContract implements Contract {
         public static final String ID = "java_bootcamp.TokenContract";
 
