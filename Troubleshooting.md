@@ -29,3 +29,9 @@ Here is a list of common issues encountered during the bootcamp, and how to fix 
   * Cause: Your project is compiling against the wrong version of Java
 
   * Fix: Go to `Project Structure > Modules` and change `Language level:` to 8
+
+* `Could not determine java version from 'X.Y.Z'.` when building the nodes from the command line
+
+  * Cause: Your terminal is using the wrong version of Java
+
+  * Fix: Repoint your terminal to use Java 8 (e.g. "export JAVA_HOME=`/usr/libexec/java_home -v 1.8`" on macOS
