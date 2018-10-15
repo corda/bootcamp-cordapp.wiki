@@ -34,4 +34,4 @@ Here is a list of common issues encountered during the bootcamp, and how to fix 
 
   * Cause: Your terminal is using the wrong version of Java
 
-  * Fix: Repoint your terminal to use Java 8 (e.g. "export JAVA_HOME=`/usr/libexec/java_home -v 1.8`" on macOS
+  * Fix: Repoint your terminal to use Java 8 (e.g. "export JAVA_HOME=`/usr/libexec/java_home -v 1.8`" on macOS)
