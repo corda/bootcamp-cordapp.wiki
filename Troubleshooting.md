@@ -10,7 +10,7 @@ Here is a list of common issues encountered during the bootcamp, and how to fix 
 
   * Cause: The Quasar library must be used to instrument the flows so that the flows can be checkpointed correctly
 
-  * Fix: Open the run configuration used to run the test and add the `"-javaagent:lib/quasar.jar` flag to `VM options:` (see [here](https://www.jetbrains.com/help/idea/creating-and-editing-run-debug-configurations.html))
+  * Fix: Open the run configuration used to run the test and add the `-javaagent:lib/quasar.jar` flag to `VM options:` (see [here](https://www.jetbrains.com/help/idea/creating-and-editing-run-debug-configurations.html))
 
 * `Invalid Gradle JDK configuration found... Project JDK is not specified.` when importing the project using Gradle
 
