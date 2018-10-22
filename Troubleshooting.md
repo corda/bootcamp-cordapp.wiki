@@ -4,7 +4,9 @@ Here is a list of common issues encountered during the bootcamp, and how to fix 
 
   * Cause: The Corda serialisation framework requires the Java compiler to preserve the argument names when generating bytecode, so that objects can be correctly recreated later
 
-  * Fix: Copy the `compiler.xml` file in the `bootcamp_cordapp/lib` folder to the `bootcamp_cordapp/.idea` folder (replacing the existing `compiler.xml` file if it exists). Then completely rebuild the project (`Build` -> `Rebuild Project`) (you can read more about addressing this issue [here](https://stackoverflow.com/questions/48772259/java-io-notserializableexception-constructor-parameter-arg0-doesnt-refer-to-a))
+  * Fix: in IntelliJ go to File -> Settings -> Build, Execution, Deployment -> Compiler -> Java Compiler and add 
+-parameters to the Additional command line parameters field.
+Then completely rebuild the project (`Build` -> `Rebuild Project`) (you can read more about addressing this issue [here](https://stackoverflow.com/questions/48772259/java-io-notserializableexception-constructor-parameter-arg0-doesnt-refer-to-a))
 
 * `java.lang.IllegalStateException: Missing the '-javaagent' JVM argument.` when running flow tests
 
