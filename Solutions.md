@@ -10,8 +10,7 @@
     import java.util.List;
 
     /* Our state, defining a shared fact on the ledger.
-    * See src/main/java/examples/IAmAState.java and
-    * src/main/java/examples/IAmAlsoAState.java for examples. */
+     * See src/main/java/examples/ArtState.java for an example. */
     public class TokenState implements ContractState {
         private final Party issuer;
         private final Party owner;
@@ -54,11 +53,14 @@
     import java.security.PublicKey;
 
     /* Our contract, governing how our state will evolve over time.
-     * See src/main/java/examples/ExampleContract.java for an example. */
+     * See src/main/java/examples/ArtContract.java for an example. */
     public class TokenContract implements Contract {
         public static final String ID = "java_bootcamp.TokenContract";
 
-        public static class Issue implements CommandData { }
+        public interface Commands extends CommandData {
+            class Issue implements Commands {
+            }
+        }
 
         @Override
         public void verify(LedgerTransaction tx) throws IllegalArgumentException {
@@ -72,9 +74,11 @@
             if (outputTokenState.getAmount() <= 0) throw new IllegalArgumentException("Token amount should be positive");
 
             Command<CommandData> command = tx.getCommand(0);
-            if (!(command.getValue() instanceof TokenContract.Issue)) throw new IllegalArgumentException("Command should be Issue");
+            if (!(command.getValue() instanceof TokenContract.Commands.Issue))
+                throw new IllegalArgumentException("Command should be Issue");
             PublicKey issuerPublicKey = outputTokenState.getIssuer().getOwningKey();
-            if (!(command.getSigners().contains(issuerPublicKey))) throw new IllegalArgumentException("Issuer must sign the issuance");
+            if (!(command.getSigners().contains(issuerPublicKey)))
+                throw new IllegalArgumentException("Issuer must sign the issuance");
         }
     }
 
@@ -90,7 +94,7 @@
     import net.corda.core.utilities.ProgressTracker;
 
     /* Our flow, automating the process of updating the ledger.
-    * See src/main/java/examples/IAmAFlowPair.java for an example. */
+    * See src/main/java/examples/ArtTransferFlowInitiator.java for an example. */
     @InitiatingFlow
     @StartableByRPC
     public class TokenIssueFlow extends FlowLogic<SignedTransaction> {
@@ -122,7 +126,7 @@
             // We build our transaction.
             TransactionBuilder transactionBuilder = new TransactionBuilder(notary);
             transactionBuilder.addOutputState(tokenState, TokenContract.ID);
-            transactionBuilder.addCommand(new TokenContract.Issue(), getOurIdentity().getOwningKey());
+            transactionBuilder.addCommand(new TokenContract.Commands.Issue(), getOurIdentity().getOwningKey());
 
             // We check our transaction is valid based on its contracts.
             transactionBuilder.verify(getServiceHub());
